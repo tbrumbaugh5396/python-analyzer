@@ -1,0 +1,29 @@
+wxPython>=4.2.0
+matplotlib>=3.5.0
+numpy<2.0
+psutil>=5.9.0
+importlib-util>=0.1.0
+pathlib2>=2.3.0
+
+# Optional dependencies for enhanced functionality
+# These are included in Python standard library but listed for reference
+# ast (built-in)
+# threading (built-in)
+# multiprocessing (built-in)
+# subprocess (built-in)
+# tempfile (built-in)
+# time (built-in)
+# statistics (built-in)
+# cProfile (built-in)
+# pstats (built-in)
+# tracemalloc (built-in)
+# gc (built-in)
+# json (built-in)
+# re (built-in)
+# math (built-in)
+# os (built-in)
+# sys (built-in)
+# io (built-in)
+# inspect (built-in)
+# timeit (built-in)
+# collections (built-in) 

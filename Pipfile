@@ -1,0 +1,17 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+wxpython = ">=4.2.0"
+matplotlib = ">=3.5.0"
+numpy = "<2.0"
+psutil = ">=5.9.0"
+importlib-util = ">=0.1.0"
+pathlib2 = ">=2.3.0"
+
+[dev-packages]
+
+[requires]
+python_version = "3.9"
