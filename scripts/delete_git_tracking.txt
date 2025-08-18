@@ -1,0 +1,14 @@
+#!/bin/bash
+# Remove git tracking for Python Complexity Analyzer
+
+echo "🗑️  Removing git tracking..."
+rm -rf .git
+
+echo "✅ Removed .git directory"
+echo "🔄 To initialize a new repository:"
+echo "   git init"
+echo "   git add -A"
+echo "   git commit -m 'Initial commit - Python Complexity Analyzer'"
+echo "   git branch -M main"
+echo "   git remote add origin <your-repo-url>"
+echo "   git push -u origin main"

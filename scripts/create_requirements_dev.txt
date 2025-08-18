@@ -1,0 +1,42 @@
+#!/bin/bash
+# Generate requirements-dev.txt for Python Complexity Analyzer development
+
+echo "🔧 Generating requirements-dev.txt..."
+
+# Create a development requirements file
+cat > requirements-dev.txt << EOF
+# Python Complexity Analyzer - Development Requirements
+# Install with: pip install -r requirements-dev.txt
+
+# Core dependencies
+psutil>=5.9.0
+
+# GUI dependencies
+wxPython>=4.2.0
+
+# Chart dependencies  
+matplotlib>=3.5.0
+numpy>=1.21.0
+
+# Development and testing
+pytest>=7.0.0
+pytest-cov
+black
+flake8
+
+# Build and packaging
+build
+twine
+setuptools>=61.0
+wheel
+
+# Documentation (optional)
+# sphinx
+# sphinx-rtd-theme
+EOF
+
+echo "✅ Created requirements-dev.txt with development dependencies"
+echo "📋 To install dev environment: pip install -r requirements-dev.txt"
+echo "🧪 To run tests: pytest"
+echo "🎨 To format code: black ."
+echo "🔍 To lint code: flake8"

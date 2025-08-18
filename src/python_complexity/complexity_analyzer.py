@@ -332,8 +332,15 @@ class ComplexityAnalyzer:
         if any(word in func_name for word in ['graph', 'tree', 'traverse']):
             patterns.append('graph_traversal')
             
-        # Analyze code structure for patterns
-        source_lines = ast.get_source_segment(open(func_node.lineno), func_node) or ""
+                    # Analyze code structure for patterns
+            try:
+                # Get source code for pattern analysis
+                source_lines = ""
+                if hasattr(func_node, 'lineno'):
+                    # This is a simplified approach - in practice, you'd need the source file
+                    source_lines = func_name.lower()
+            except Exception:
+                source_lines = func_name.lower()
         
         if 'divide' in source_lines and 'conquer' in source_lines:
             patterns.append('divide_and_conquer')

@@ -5,16 +5,30 @@ A comprehensive tool for analyzing code performance, complexity, and benchmarkin
 This version works without matplotlib to avoid NumPy compatibility issues.
 """
 
-import wx
 import os
 import sys
-import threading
 from pathlib import Path
 
-# Import our analysis modules
-from performance_analyzer import PerformanceAnalyzer
-from complexity_analyzer import ComplexityAnalyzer
-from benchmark_runner import BenchmarkRunner
+# Add current directory to path when running as script
+if __name__ == "__main__":
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    if current_dir not in sys.path:
+        sys.path.insert(0, current_dir)
+
+import wx
+import threading
+
+# Import our analysis modules - support both package and direct execution
+try:
+    # Try relative imports first (when running as package)
+    from .performance_analyzer import PerformanceAnalyzer
+    from .complexity_analyzer import ComplexityAnalyzer
+    from .benchmark_runner import BenchmarkRunner
+except ImportError:
+    # Fall back to absolute imports (when running script directly)
+    from performance_analyzer import PerformanceAnalyzer
+    from complexity_analyzer import ComplexityAnalyzer
+    from benchmark_runner import BenchmarkRunner
 
 
 class SimpleResultsPanel(wx.Panel):

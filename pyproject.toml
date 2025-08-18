@@ -1,0 +1,107 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-complexity-analyzer"
+version = "1.0.0"
+authors = [
+    {name = "Python Complexity Team", email = "python.complexity@example.com"},
+]
+description = "A comprehensive tool for analyzing Python code performance, complexity, and benchmarking"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Code Generators", 
+    "Topic :: System :: Benchmark",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+keywords = ["performance", "complexity", "analysis", "benchmarking", "profiling", "gui", "wxpython", "code-analysis"]
+dependencies = [
+    "psutil>=5.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "build",
+    "twine",
+    "pytest>=7.0.0",
+    "pytest-cov",
+    "black",
+    "flake8",
+]
+gui = [
+    "wxPython>=4.2.0",
+]
+charts = [
+    "matplotlib>=3.5.0",
+    "numpy>=1.21.0",
+]
+full = [
+    "wxPython>=4.2.0",
+    "matplotlib>=3.5.0", 
+    "numpy>=1.21.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/python-complexity-analyzer"
+Repository = "https://github.com/yourusername/python-complexity-analyzer.git"
+Documentation = "https://github.com/yourusername/python-complexity-analyzer#readme"
+"Bug Tracker" = "https://github.com/yourusername/python-complexity-analyzer/issues"
+
+[project.scripts]
+python-complexity = "python_complexity.__main__:main"
+pycomplex = "python_complexity.__main__:main"
+
+[project.gui-scripts]
+python-complexity-gui = "python_complexity.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["python_complexity*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+python_complexity = ["*.txt", "*.md", "*.json"]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q --strict-markers"
+testpaths = [
+    "tests",
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = {attr = "python_complexity.__version__"} 

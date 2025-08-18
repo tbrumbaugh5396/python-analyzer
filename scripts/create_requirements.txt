@@ -1,0 +1,33 @@
+#!/bin/bash
+# Generate requirements.txt for Python Complexity Analyzer
+
+echo "🔧 Generating requirements.txt..."
+
+# Create a minimal requirements.txt with core dependencies
+cat > requirements.txt << EOF
+# Python Complexity Analyzer - Core Requirements
+# Install with: pip install -r requirements.txt
+
+# Core analysis dependencies
+psutil>=5.9.0
+
+# GUI dependencies (optional)
+# Uncomment if you want GUI support:
+# wxPython>=4.2.0
+
+# Chart dependencies (optional) 
+# Uncomment if you want chart visualization:
+# matplotlib>=3.5.0
+# numpy>=1.21.0
+
+# Development dependencies (optional)
+# Uncomment for development:
+# pytest>=7.0.0
+# black
+# flake8
+EOF
+
+echo "✅ Created requirements.txt with core dependencies"
+echo "📋 To install: pip install -r requirements.txt"
+echo "🎯 For GUI support: pip install 'python-complexity-analyzer[gui]'"
+echo "🎯 For full features: pip install 'python-complexity-analyzer[full]'"

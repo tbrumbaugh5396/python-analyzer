@@ -52,13 +52,22 @@ class BenchmarkRunner:
             results['environment_info'] = self._get_environment_info()
             
             # Run execution time benchmarks
-            results['execution_benchmarks'] = self._benchmark_execution_time(file_path, options)
+            try:
+                results['execution_benchmarks'] = self._benchmark_execution_time(file_path, options)
+            except Exception as e:
+                results['errors'].append(f"Execution benchmark failed: {str(e)}")
             
             # Run memory benchmarks
-            results['memory_benchmarks'] = self._benchmark_memory_usage(file_path, options)
+            try:
+                results['memory_benchmarks'] = self._benchmark_memory_usage(file_path, options)
+            except Exception as e:
+                results['errors'].append(f"Memory benchmark failed: {str(e)}")
             
             # Run CPU utilization benchmarks
-            results['cpu_benchmarks'] = self._benchmark_cpu_usage(file_path, options)
+            try:
+                results['cpu_benchmarks'] = self._benchmark_cpu_usage(file_path, options)
+            except Exception as e:
+                results['errors'].append(f"CPU benchmark failed: {str(e)}")
             
             # Statistical analysis
             results['statistical_analysis'] = self._perform_statistical_analysis(results)

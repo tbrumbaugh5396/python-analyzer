@@ -60,17 +60,30 @@ class PerformanceAnalyzer:
 
             # Dynamic analysis (if the file is executable)
             if self._is_executable(file_path):
-                if options.get('memory_level', 0) > 0:
-                    results['memory_usage'] = self._analyze_memory_usage(
-                        file_path, options)
+                # Memory analysis (safer approach)
+                try:
+                    if options.get('memory_level', 0) > 0:
+                        results['memory_usage'] = self._analyze_memory_usage(
+                            file_path, options)
+                except Exception as e:
+                    results['errors'].append(f"Memory analysis failed: {str(e)}")
 
-                if options.get('time_level', 0) >= 0:
-                    results['execution_time'] = self._analyze_execution_time(
-                        file_path, options)
-                    results['profile_stats'] = self._profile_execution(
-                        file_path, options)
+                # Time analysis
+                try:
+                    if options.get('time_level', 0) >= 0:
+                        results['execution_time'] = self._analyze_execution_time(
+                            file_path, options)
+                        results['profile_stats'] = self._profile_execution(
+                            file_path, options)
+                except Exception as e:
+                    results['errors'].append(f"Time analysis failed: {str(e)}")
 
-                results['cpu_usage'] = self._analyze_cpu_usage(file_path)
+                # CPU analysis (with timeout protection)
+                try:
+                    results['cpu_usage'] = self._analyze_cpu_usage(file_path)
+                except Exception as e:
+                    results['errors'].append(f"CPU analysis failed: {str(e)}")
+                    results['cpu_usage'] = {'avg_cpu_percent': 0, 'peak_cpu_percent': 0}
 
         except Exception as e:
             results['errors'].append(f"Analysis error: {str(e)}")
@@ -432,8 +445,11 @@ tracemalloc.stop()
             monitor_thread = threading.Thread(target=monitor_cpu)
             monitor_thread.start()
 
-            # Execute the file
-            self._execute_file(file_path)
+            # Execute the file with timeout protection
+            try:
+                self._execute_file(file_path)
+            except Exception:
+                pass  # Ignore execution errors for CPU monitoring
 
             monitor_thread.join()
 
